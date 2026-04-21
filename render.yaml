@@ -1,0 +1,58 @@
+# Render Blueprint — deploys BOTH the API (FastAPI) and the frontend (static React)
+# in one shot. Only a GitHub + Render account needed.
+#
+# Steps after pushing this repo to GitHub:
+#   1. render.com -> New -> Blueprint -> pick your repo -> Apply.
+#   2. Wait for BOTH services to go live. The API first build takes ~5-10 min
+#      (it installs spaCy + transformers).
+#   3. Copy the API public URL (shown in Render), e.g. https://resume-analyzer-api.onrender.com.
+#   4. Open the frontend service -> Environment -> edit VITE_API_URL to that URL.
+#      Also set CORS_ORIGINS on the API to the public frontend URL shown in Render.
+#      Both services auto-rebuild.
+#   5. Share the FRONTEND URL with anyone. Done.
+
+services:
+  # -----------------------
+  # Backend API (FastAPI in Docker)
+  # -----------------------
+  - type: web
+    name: resume-analyzer-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./docker/Dockerfile
+    dockerContext: .
+    autoDeploy: true
+    healthCheckPath: /health
+    envVars:
+      - key: MONGODB_DB_NAME
+        value: resume_analyzer
+      - key: CORS_ORIGINS
+        # Update to your exact static-site URL from Render after first deploy.
+        # Using "*" is OK for a demo; tighten later.
+        value: "*"
+      - key: MONGODB_URL
+        # Optional. Leave blank to use in-memory storage (data resets on sleep).
+        # For persistence, paste a MongoDB Atlas connection string.
+        sync: false
+
+  # -----------------------
+  # Frontend (static React build)
+  # -----------------------
+  - type: web
+    name: resume-analyzer-ui
+    runtime: static
+    plan: free
+    autoDeploy: true
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: ./frontend/dist
+    pullRequestPreviewsEnabled: false
+    envVars:
+      - key: VITE_API_URL
+        # After the API is live, edit this in the Render UI to the API URL, e.g.
+        # https://resume-analyzer-api.onrender.com
+        # Render rebuilds the static site automatically when you save.
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

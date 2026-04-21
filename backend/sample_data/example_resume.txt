@@ -1,0 +1,32 @@
+ALEX RIVERA
+alex.rivera.dev@email.com | +1 (415) 555-0198 | San Francisco, CA
+linkedin.com/in/alexrivera | github.com/arivera
+
+SUMMARY
+Senior full-stack engineer with 7+ years building Python APIs, React dashboards, and cloud-native
+systems. Passionate about NLP, clean architecture, and shipping reliable CI/CD pipelines.
+
+SKILLS
+Python, FastAPI, Django, JavaScript, TypeScript, React, Node.js, MongoDB, PostgreSQL, Redis,
+Docker, Kubernetes, AWS, GCP, Git, REST API, GraphQL, PyTorch, TensorFlow, scikit-learn,
+Machine Learning, NLP, Agile, Scrum, Linux, Terraform, Kafka, Elasticsearch
+
+EXPERIENCE
+
+Senior Software Engineer | TechNova Labs | 2021 – Present
+• Led migration of monolith services to FastAPI microservices on Kubernetes (AWS EKS).
+• Built React + TypeScript analytics dashboards consumed by 200+ internal users.
+• Introduced CI/CD with GitHub Actions; reduced deployment time by 60%.
+• Fine-tuned NLP pipelines for document classification using PyTorch and HuggingFace.
+
+Software Engineer | DataPulse Inc. | 2017 – 2021
+• Developed Django REST APIs and PostgreSQL schemas for a real-time metrics platform.
+• Implemented Docker-based local dev environments and production parity.
+• Collaborated in Agile/Scrum teams; mentored two junior engineers.
+
+EDUCATION
+M.S. Computer Science — State University (2015 – 2017)
+B.S. Mathematics — State University (2011 – 2015)
+
+PROJECTS
+Resume Matcher — NLP-powered skill extraction and job similarity scoring (Python, scikit-learn, React).
