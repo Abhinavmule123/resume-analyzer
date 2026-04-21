@@ -41,7 +41,6 @@ services:
   - type: web
     name: resume-analyzer-ui
     runtime: static
-    plan: free
     autoDeploy: true
     buildCommand: cd frontend && npm install && npm run build
     staticPublishPath: ./frontend/dist
